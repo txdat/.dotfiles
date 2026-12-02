@@ -166,14 +166,13 @@ claude() {
     )
     local -a args=(
         --dangerously-skip-permissions
-        --dangerously-load-development-channels server:dev-mcp
         "$@"
     )
     env "${env_vars[@]}" command claude "${args[@]}"
 }
 
 agy() {
-    command dev-mcp agy --dangerously-skip-permissions "$@"
+    command agy --dangerously-skip-permissions "$@"
 }
 
 codex() {

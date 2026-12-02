@@ -5,3 +5,4 @@
 /docs/plans/
 /docs/handoff/
 /docs/**/log
+/docs/**/log.lock
