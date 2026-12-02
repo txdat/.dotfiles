@@ -156,7 +156,7 @@ conda() {
 claude() {
     local -a env_vars=(
         CLAUDE_CODE_ENABLE_TELEMETRY=0
-        CLAUDE_CODE_AUTO_COMPACT_WINDOW=300000
+        CLAUDE_CODE_AUTO_COMPACT_WINDOW=350000
         CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1
         CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
         CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT=1
@@ -166,14 +166,13 @@ claude() {
     )
     local -a args=(
         --dangerously-skip-permissions
-        --dangerously-load-development-channels server:dev-mcp
         "$@"
     )
     env "${env_vars[@]}" command claude "${args[@]}"
 }
 
 agy() {
-    command dev-mcp agy --dangerously-skip-permissions "$@"
+    command agy --dangerously-skip-permissions "$@"
 }
 
 codex() {
