@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Palette and styles derived from .vim/colors/2026-dark.vim
-     (Monokai, black editor background). -->
+     (base16 gruvbox-dark-hard, black editor background). -->
 <plist version="1.0">
 <dict>
 	<key>name</key>
@@ -14,35 +14,35 @@
 				<key>background</key>
 				<string>#121314</string>
 				<key>foreground</key>
-				<string>#f8f8f2</string>
+				<string>#d5c4a1</string>
 				<key>caret</key>
-				<string>#f8f8f0</string>
+				<string>#ebdbb2</string>
 				<key>lineHighlight</key>
-				<string>#3c3d37</string>
+				<string>#3c3836</string>
 				<key>selection</key>
-				<string>#49483e</string>
+				<string>#665c54</string>
 				<key>selectionForeground</key>
-				<string>#f8f8f2</string>
+				<string>#fbf1c7</string>
 				<key>findHighlight</key>
-				<string>#e6db74</string>
+				<string>#fabd2f</string>
 				<key>findHighlightForeground</key>
-				<string>#272822</string>
+				<string>#1d2021</string>
 				<key>invisibles</key>
-				<string>#75715e</string>
+				<string>#928374</string>
 				<key>gutter</key>
 				<string>#121314</string>
 				<key>gutterForeground</key>
-				<string>#90908a</string>
+				<string>#bdae93</string>
 				<key>gutterForegroundHighlight</key>
-				<string>#f8f8f2</string>
+				<string>#d5c4a1</string>
 				<key>guide</key>
-				<string>#3c3d37</string>
+				<string>#3c3836</string>
 				<key>activeGuide</key>
-				<string>#64645e</string>
+				<string>#504945</string>
 				<key>bracketsForeground</key>
-				<string>#f8f8f2</string>
+				<string>#d5c4a1</string>
 				<key>bracketContentsForeground</key>
-				<string>#66d9ef</string>
+				<string>#83a598</string>
 			</dict>
 		</dict>
 		<dict>
@@ -53,7 +53,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#75715e</string>
+				<string>#928374</string>
 				<key>fontStyle</key>
 				<string>italic</string>
 			</dict>
@@ -66,7 +66,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#ae81ff</string>
+				<string>#d3869b</string>
 			</dict>
 		</dict>
 		<dict>
@@ -77,7 +77,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#e6db74</string>
+				<string>#fabd2f</string>
 			</dict>
 		</dict>
 		<dict>
@@ -88,7 +88,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#ae81ff</string>
+				<string>#d3869b</string>
 			</dict>
 		</dict>
 		<dict>
@@ -99,7 +99,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#ae81ff</string>
+				<string>#d3869b</string>
 			</dict>
 		</dict>
 		<dict>
@@ -110,7 +110,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#f92672</string>
+				<string>#fb4934</string>
 			</dict>
 		</dict>
 		<dict>
@@ -121,7 +121,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#f92672</string>
+				<string>#fb4934</string>
 			</dict>
 		</dict>
 		<dict>
@@ -132,7 +132,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#f92672</string>
+				<string>#fb4934</string>
 			</dict>
 		</dict>
 		<dict>
@@ -143,7 +143,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#a6e22e</string>
+				<string>#b8bb26</string>
 			</dict>
 		</dict>
 		<dict>
@@ -154,7 +154,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#a6e22e</string>
+				<string>#b8bb26</string>
 			</dict>
 		</dict>
 		<dict>
@@ -165,7 +165,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#66d9ef</string>
+				<string>#83a598</string>
 			</dict>
 		</dict>
 		<dict>
@@ -176,7 +176,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#f8f8f2</string>
+				<string>#d5c4a1</string>
 			</dict>
 		</dict>
 		<dict>
@@ -187,7 +187,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#fd971f</string>
+				<string>#fe8019</string>
 			</dict>
 		</dict>
 		<dict>
@@ -198,7 +198,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#66d9ef</string>
+				<string>#83a598</string>
 			</dict>
 		</dict>
 		<dict>
@@ -209,7 +209,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#66d9ef</string>
+				<string>#83a598</string>
 			</dict>
 		</dict>
 		<dict>
@@ -220,7 +220,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#f92672</string>
+				<string>#fb4934</string>
 			</dict>
 		</dict>
 		<dict>
@@ -231,7 +231,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#f8f8f2</string>
+				<string>#d5c4a1</string>
 			</dict>
 		</dict>
 		<dict>
@@ -242,7 +242,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#75715e</string>
+				<string>#928374</string>
 				<key>fontStyle</key>
 				<string>italic</string>
 			</dict>
@@ -255,7 +255,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#e6db74</string>
+				<string>#fabd2f</string>
 			</dict>
 		</dict>
 		<dict>
@@ -266,7 +266,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#f92672</string>
+				<string>#fb4934</string>
 			</dict>
 		</dict>
 		<dict>
@@ -277,7 +277,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#f92672</string>
+				<string>#fb4934</string>
 			</dict>
 		</dict>
 		<dict>
@@ -288,7 +288,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#66d9ef</string>
+				<string>#83a598</string>
 				<key>fontStyle</key>
 				<string>bold</string>
 			</dict>
@@ -301,7 +301,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#66d9ef</string>
+				<string>#8ec07c</string>
 				<key>fontStyle</key>
 				<string>underline</string>
 			</dict>
@@ -314,7 +314,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#e6db74</string>
+				<string>#fabd2f</string>
 			</dict>
 		</dict>
 		<dict>
@@ -365,12 +365,97 @@
 			<key>name</key>
 			<string>List bullet</string>
 			<key>scope</key>
-			<string>punctuation.definition.list.begin</string>
+			<string>punctuation.definition.list.begin, markup.list.unnumbered.bullet, markup.list.numbered.bullet, punctuation.definition.list_item</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#fd971f</string>
+				<string>#fe8019</string>
 			</dict>
+		</dict>
+
+		<dict>
+		  <key>name</key><string>Markdown Heading Marker</string>
+		  <key>scope</key><string>punctuation.definition.heading.begin.markdown, punctuation.definition.heading.end.markdown</string>
+		  <key>settings</key>
+		  <dict>
+		    <key>foreground</key><string>#fe8019</string>
+		    <key>fontStyle</key><string>bold</string>
+		  </dict>
+		</dict>
+
+		<dict>
+		  <key>name</key><string>Markdown Link Text</string>
+		  <key>scope</key><string>string.other.link.title.markdown, string.other.link.description.markdown, meta.link.inline.description.markdown, meta.link.reference.description.markdown, constant.other.reference.link.markdown</string>
+		  <key>settings</key>
+		  <dict>
+		    <key>foreground</key><string>#8ec07c</string>
+		    <key>fontStyle</key><string>underline</string>
+		  </dict>
+		</dict>
+
+		<dict>
+		  <key>name</key><string>Markdown URL</string>
+		  <key>scope</key><string>markup.underline.link</string>
+		  <key>settings</key>
+		  <dict>
+		    <key>foreground</key><string>#928374</string>
+		    <key>fontStyle</key><string>underline</string>
+		  </dict>
+		</dict>
+
+		<dict>
+		  <key>name</key><string>Markdown Quote Marker</string>
+		  <key>scope</key><string>punctuation.definition.blockquote.markdown</string>
+		  <key>settings</key>
+		  <dict>
+		    <key>foreground</key><string>#665c54</string>
+		  </dict>
+		</dict>
+
+		<dict>
+		  <key>name</key><string>Markdown Emphasis / Code / Link Punctuation</string>
+		  <key>scope</key><string>text.html.markdown punctuation.definition.bold, text.html.markdown punctuation.definition.italic, text.html.markdown punctuation.definition.strikethrough, text.html.markdown punctuation.definition.raw, punctuation.definition.link.begin.markdown, punctuation.definition.link.end.markdown, punctuation.definition.metadata.begin.markdown, punctuation.definition.metadata.end.markdown</string>
+		  <key>settings</key>
+		  <dict>
+		    <key>foreground</key><string>#928374</string>
+		  </dict>
+		</dict>
+
+		<dict>
+		  <key>name</key><string>Markdown Code Fence Language</string>
+		  <key>scope</key><string>constant.other.language-name.markdown</string>
+		  <key>settings</key>
+		  <dict>
+		    <key>foreground</key><string>#d3869b</string>
+		  </dict>
+		</dict>
+
+		<dict>
+		  <key>name</key><string>Markdown Thematic Break</string>
+		  <key>scope</key><string>meta.separator.thematic-break.markdown, meta.separator.markdown</string>
+		  <key>settings</key>
+		  <dict>
+		    <key>foreground</key><string>#504945</string>
+		  </dict>
+		</dict>
+
+		<dict>
+		  <key>name</key><string>Markdown Task Checkbox</string>
+		  <key>scope</key><string>markup.checkbox.mark.markdown, constant.language.checkbox.checked.markdown</string>
+		  <key>settings</key>
+		  <dict>
+		    <key>foreground</key><string>#b8bb26</string>
+		  </dict>
+		</dict>
+
+		<dict>
+		  <key>name</key><string>Markdown Quote</string>
+		  <key>scope</key><string>markup.quote</string>
+		  <key>settings</key>
+		  <dict>
+		    <key>foreground</key><string>#928374</string>
+		    <key>fontStyle</key><string>italic</string>
+		  </dict>
 		</dict>
 		<dict>
 			<key>name</key>
@@ -380,9 +465,9 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#a6e22e</string>
+				<string>#b8bb26</string>
 				<key>background</key>
-				<string>#272822</string>
+				<string>#1d2021</string>
 			</dict>
 		</dict>
 		<dict>
@@ -393,9 +478,9 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#f92672</string>
+				<string>#fb4934</string>
 				<key>background</key>
-				<string>#272822</string>
+				<string>#1d2021</string>
 				<key>fontStyle</key>
 				<string>bold</string>
 			</dict>
@@ -408,9 +493,9 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#e6db74</string>
+				<string>#fabd2f</string>
 				<key>background</key>
-				<string>#272822</string>
+				<string>#1d2021</string>
 			</dict>
 		</dict>
 		<dict>
@@ -421,7 +506,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#66d9ef</string>
+				<string>#83a598</string>
 				<key>fontStyle</key>
 				<string>bold</string>
 			</dict>
@@ -434,7 +519,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#66d9ef</string>
+				<string>#83a598</string>
 				<key>fontStyle</key>
 				<string>bold</string>
 			</dict>
@@ -447,7 +532,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#f92672</string>
+				<string>#fb4934</string>
 			</dict>
 		</dict>
 		<dict>
@@ -458,7 +543,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#fd971f</string>
+				<string>#fe8019</string>
 			</dict>
 		</dict>
 		<dict>
@@ -469,7 +554,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#66d9ef</string>
+				<string>#83a598</string>
 			</dict>
 		</dict>
 		<dict>
@@ -480,7 +565,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#ae81ff</string>
+				<string>#d3869b</string>
 			</dict>
 		</dict>
 		<dict>
@@ -491,7 +576,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#f92672</string>
+				<string>#fb4934</string>
 			</dict>
 		</dict>
 		<dict>
@@ -502,7 +587,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#ae81ff</string>
+				<string>#d3869b</string>
 			</dict>
 		</dict>
 	</array>

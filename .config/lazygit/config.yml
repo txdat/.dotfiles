@@ -1,6 +1,36 @@
 gui:
   border: single
   sidePanelWidth: 0.2
+  # 2026-dark (base16 gruvbox-dark-hard, black #121314 background)
+  theme:
+    activeBorderColor:
+      - "#83a598"
+      - bold
+    inactiveBorderColor:
+      - "#504945"
+    searchingActiveBorderColor:
+      - "#fe8019"
+      - bold
+    optionsTextColor:
+      - "#83a598"
+    selectedLineFgColor:
+      - bold
+    selectedLineBgColor:
+      - "#504945"
+    inactiveViewSelectedLineBgColor:
+      - "#3c3836"
+    cherryPickedCommitFgColor:
+      - "#1d2021"
+    cherryPickedCommitBgColor:
+      - "#8ec07c"
+    markedBaseCommitFgColor:
+      - "#1d2021"
+    markedBaseCommitBgColor:
+      - "#fabd2f"
+    unstagedChangesColor:
+      - "#fb4934"
+    defaultFgColor:
+      - "#d5c4a1"
 git:
   diffRenderers:
     - colorArg: always

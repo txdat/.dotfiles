@@ -1,6 +1,6 @@
 # 2026-dark-alacritty.toml — Alacritty colorscheme
-# Monokai, with the editor background overridden to black (#121314).
-# Palette: Monokai (Wimer Hazenberg); group mapping follows sickill/vim-monokai (MIT)
+# base16 Gruvbox dark, hard, with the editor background overridden to black (#121314).
+# Palette: base16-gruvbox-dark-hard (Dawid Kurek, morhetz); group mapping follows sickill/vim-monokai (MIT)
 # License: MIT
 #
 # Usage: paste into your alacritty.toml, or save separately and import:
@@ -8,81 +8,81 @@
 #   import = ["~/.config/alacritty/themes/2026-dark.toml"]
 
 [colors.primary]
-background    = "#121314"     # black override (Monokai background is #272822)
-foreground    = "#f8f8f2"
-dim_foreground = "#75715e"
+background    = "#121314"     # black override (base00 is #1d2021)
+foreground    = "#d5c4a1"
+dim_foreground = "#928374"
 
 [colors.cursor]
-text   = "#272822"
-cursor = "#f8f8f0"
+text   = "#1d2021"
+cursor = "#ebdbb2"
 
 [colors.vi_mode_cursor]
-text   = "#272822"
-cursor = "#66d9ef"
+text   = "#1d2021"
+cursor = "#83a598"
 
 [colors.selection]
-text       = "CellForeground"
-background = "#49483e"
+text       = "#fbf1c7"
+background = "#665c54"
 
 [colors.search.matches]
 foreground = "#121314"
-background = "#e6db74"
+background = "#fabd2f"
 
 [colors.search.focused_match]
 foreground = "#121314"
-background = "#fd971f"
+background = "#fe8019"
 
 [colors.hints.start]
 foreground = "#121314"
-background = "#fd971f"
+background = "#fe8019"
 
 [colors.hints.end]
 foreground = "#121314"
-background = "#75715e"
+background = "#928374"
 
 [colors.line_indicator]
 foreground = "None"
 background = "None"
 
 [colors.footer_bar]
-foreground = "#f8f8f2"
-background = "#64645e"
+foreground = "#d5c4a1"
+background = "#504945"
 
 # ──────────────────────────────────────────────
-# Normal (standard) terminal colors — Monokai
+# Normal (standard) terminal colors — base16 gruvbox-dark-hard
 # ──────────────────────────────────────────────
 [colors.normal]
-black   = "#272822"
-red     = "#f92672"
-green   = "#a6e22e"
-yellow  = "#e6db74"
-blue    = "#66d9ef"
-magenta = "#ae81ff"
-cyan    = "#a1efe4"
-white   = "#f8f8f2"
+black   = "#504945"
+red     = "#fb4934"
+green   = "#b8bb26"
+yellow  = "#fabd2f"
+blue    = "#83a598"
+magenta = "#d3869b"
+cyan    = "#8ec07c"
+white   = "#d5c4a1"
 
 # ──────────────────────────────────────────────
 # Bright terminal colors
 # ──────────────────────────────────────────────
 [colors.bright]
-black   = "#75715e"
-red     = "#f92672"
-green   = "#a6e22e"
-yellow  = "#e6db74"
-blue    = "#66d9ef"
-magenta = "#ae81ff"
-cyan    = "#a1efe4"
-white   = "#f9f8f5"
+black   = "#928374"
+red     = "#fb4934"
+green   = "#b8bb26"
+yellow  = "#fabd2f"
+blue    = "#83a598"
+magenta = "#d3869b"
+cyan    = "#8ec07c"
+white   = "#fbf1c7"
 
 # ──────────────────────────────────────────────
 # Dim colors (unfocused terminal) — accents darkened ~30%
 # ──────────────────────────────────────────────
 [colors.dim]
-black   = "#121314"
-red     = "#ae1a4f"
-green   = "#749e20"
-yellow  = "#a19951"
-blue    = "#4797a7"
-magenta = "#795ab2"
-cyan    = "#70a79f"
-white   = "#75715e"
+black   = "#38332f"
+red     = "#b03324"
+green   = "#81831b"
+yellow  = "#af8421"
+blue    = "#5c736a"
+magenta = "#945e6c"
+cyan    = "#638657"
+white   = "#928374"

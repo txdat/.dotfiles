@@ -28,6 +28,23 @@
     navigate = true
     conflictstyle = diff3
     diffFilter = delta --color-only
+    # 2026-dark (base16 gruvbox-dark-hard); syntax theme comes from bat's cache
+    syntax-theme = 2026-dark
+    plus-style = "syntax #313217"
+    plus-emph-style = "syntax #414319"
+    minus-style = "syntax #51221d"
+    minus-emph-style = "syntax #722921"
+    line-numbers-plus-style = "#b8bb26"
+    line-numbers-minus-style = "#fb4934"
+    line-numbers-zero-style = "#665c54"
+    line-numbers-left-style = "#504945"
+    line-numbers-right-style = "#504945"
+    file-style = "#fabd2f bold"
+    file-decoration-style = "#504945 ul"
+    hunk-header-style = "line-number syntax"
+    hunk-header-decoration-style = "#83a598 box"
+    hunk-header-file-style = "#fabd2f"
+    hunk-header-line-number-style = "#83a598"
 [init]
     defaultBranch = main
 [credential "https://github.com"]
