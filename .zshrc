@@ -164,11 +164,7 @@ claude() {
         ENABLE_LSP_TOOL=1
         ENABLE_CLAUDEAI_MCP_SERVERS=false
     )
-    local -a args=(
-        --dangerously-skip-permissions
-        "$@"
-    )
-    env "${env_vars[@]}" command claude "${args[@]}"
+    env "${env_vars[@]}" command claude --dangerously-skip-permissions "$@"
 }
 
 agy() {
@@ -181,6 +177,23 @@ codex() {
 
 oc() {
     command opencode --auto "$@"
+}
+
+# Pi runs on Bun via the current managed release's JS entrypoint.
+_pi_bun() {
+    local install_root="$HOME/.pi/agent/install"
+    local version
+    version=$(<"$install_root/current-version") || return
+    local pi_bin="$install_root/releases/$version/node_modules/.bin/pi"
+    PI_MANAGED_INSTALL_ROOT="$install_root" command bun "$pi_bin" "$@"
+}
+
+pi() {
+    _pi_bun --model "${PI_DEFAULT_MODEL:-deepseek/deepseek-flash}" "$@"
+}
+
+update_pi() {
+    _pi_bun update && _pi_bun update --extensions && _pi_bun update --models
 }
 
 # clipboard: xc -f FILE | xc -o [FILE] | cmd | xc
