@@ -107,10 +107,10 @@ function Statusline()
         "%1* " .. string.format("[%s]", vim.api.nvim_get_mode().mode):upper(), -- The current mode
         "%2* %<%f%m%r%h%w",                                                    -- File path, modified, readonly, helpfile, preview
         "%=",                                                                  -- Right side
-        "%1* " .. git_branch,                                                  -- Git branch
+        "%2* " .. git_branch,                                                  -- Git branch
         "%2*  %l:%v %3p%%",                                                    -- Line:Col number, percentage of document
-        -- "%3* %{''.(&fenc!=''?&fenc:&enc).''}",                                 -- Encoding
-        -- "%4* (%{&ff})"                                                         -- FileFormat (dos/unix..)
+        -- "%2* %{''.(&fenc!=''?&fenc:&enc).''}",                                 -- Encoding
+        -- "%2* %{&ff}"                                                           -- FileFormat (dos/unix..)
     })
 end
 

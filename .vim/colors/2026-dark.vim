@@ -50,6 +50,8 @@ hi VisualNOS      term=NONE guifg=#fbf1c7 guibg=#665c54   ctermfg=230 ctermbg=59
 
 hi StatusLine     guifg=#d5c4a1 guibg=#504945   ctermfg=187 ctermbg=239  gui=bold
 hi StatusLineNC   guifg=#d5c4a1 guibg=#504945   ctermfg=187 ctermbg=239
+hi User1          guifg=#1d2021 guibg=#fabd2f   ctermfg=234 ctermbg=214  gui=bold cterm=bold
+hi User2          guifg=#d5c4a1 guibg=#3c3836   ctermfg=187 ctermbg=237
 hi WinSeparator   guifg=#504945 guibg=NONE      ctermfg=239
 hi VertSplit      guifg=#504945 guibg=NONE      ctermfg=239
 
@@ -406,5 +408,12 @@ hi CocGitChangeRemovedSign guifg=#fabd2f guibg=#121314 ctermfg=214 ctermbg=233
 hi CocGitBlame             guifg=#928374 ctermfg=244 gui=italic cterm=italic
 
 hi CocSnippetVisual   guibg=#3c3836 ctermbg=237
+
+" ============================================================
+" ALE
+" ============================================================
+hi ALEErrorSign   guifg=#fb4934 guibg=#121314 ctermfg=203 ctermbg=233
+hi ALEWarningSign guifg=#fe8019 guibg=#121314 ctermfg=208 ctermbg=233
+hi ALEInfoSign    guifg=#83a598 guibg=#121314 ctermfg=108 ctermbg=233
 
 " vim: ft=vim

@@ -1,50 +1,55 @@
-" vim
-" config{{{
+" vimrc{{{
+" Structure: bootstrap, options, statusline, appearance, autocommands,
+" user commands, keymaps, plugins and plugin configuration.
+
+" bootstrap{{{
+
+set nocompatible " use vim defaults
+set rtp^=~/.vim
+
 " disable builtin plugins
 let builtin_plugins = [
-    \'2html_plugin',
-    \'bugreport',
-    \'compiler',
-    \'ftplugin',
-    \'getscript',
-    \'getscriptPlugin',
-    \'gzip',
-    \'logipat',
-    \'man',
-    \'matchit',
-    \'matchparen',
-    \'netrw',
-    \'netrwFileHandlers',
-    \'netrwPlugin',
-    \'netrwSettings',
-    \'osc52',
-    \'optwin',
-    \'rplugin',
-    \'rrhelper',
-    \'shada',
-    \'spellfile',
-    \'spellfile_plugin',
-    \'synmenu',
-    \'tar',
-    \'tarPlugin',
-    \'tohtml',
-    \'tutor',
-    \'vimball',
-    \'vimballPlugin',
-    \'zip',
-    \'zipPlugin',
-    \]
+    \ '2html_plugin',
+    \ 'bugreport',
+    \ 'compiler',
+    \ 'ftplugin',
+    \ 'getscript',
+    \ 'getscriptPlugin',
+    \ 'gzip',
+    \ 'logipat',
+    \ 'man',
+    \ 'matchit',
+    \ 'matchparen',
+    \ 'netrw',
+    \ 'netrwFileHandlers',
+    \ 'netrwPlugin',
+    \ 'netrwSettings',
+    \ 'osc52',
+    \ 'optwin',
+    \ 'rplugin',
+    \ 'rrhelper',
+    \ 'shada',
+    \ 'spellfile',
+    \ 'spellfile_plugin',
+    \ 'synmenu',
+    \ 'tar',
+    \ 'tarPlugin',
+    \ 'tohtml',
+    \ 'tutor',
+    \ 'vimball',
+    \ 'vimballPlugin',
+    \ 'zip',
+    \ 'zipPlugin',
+    \ ]
 
 for plugin in builtin_plugins
-    exe 'let g:loaded_' . plugin . '=1'
+    execute 'let g:loaded_' . plugin . '=1'
 endfor
 
-" ----------------------------------
-" general
-" ----------------------------------
+" }}}
 
-set rtp^=~/.vim
-set nocompatible " use vim defaults
+" general{{{
+
 " set clipboard^=unnamed,unnamedplus " system's clipboard
 set timeout
 set timeoutlen=300 " key mappings timeout
@@ -57,11 +62,11 @@ set fileencoding=utf-8
 set mouse=a " enable mouse support
 set noerrorbells
 set belloff=all
-set bs=2 " backspacing in insert mode
+set backspace=indent,eol,start " backspacing in insert mode
 set modelines=2
 set wildmode=list:longest,list:full
 set wildignore+=.git
-set shortmess=I " disable vim intro
+set shortmess+=I " disable vim intro
 set laststatus=2 " always show statusline
 set guicursor=n-v-c:block-Cursor " using block cursor
 set guicursor+=i:block-iCursor
@@ -69,13 +74,7 @@ set guicursor+=n-v-c:blinkon0
 set guicursor+=i:blinkon0
 " set colorcolumn=80
 set ruler " show cursor position
-set fillchars=diff:\ 
-set fillchars+=eob:\ 
-set fillchars+=fold:\ 
-set fillchars+=foldopen:-
-set fillchars+=foldsep:│
-set fillchars+=foldclose:+
-set fillchars+=vert:\ 
+let &fillchars = 'diff: ,eob: ,fold: ,foldopen:-,foldsep:│,foldclose:+,vert: '
 " set listchars=eol:↴
 " set list " show eol, ...
 " set cursorline
@@ -94,9 +93,9 @@ let maplocalleader='\'
 " set spelllang=en_us
 " set spell
 
-" ----------------------------------
-" tabs, indent, ...
-" ----------------------------------
+" }}}
+
+" tabs, indent{{{
 
 set autoindent
 set cindent
@@ -110,18 +109,18 @@ set shiftround
 set linebreak " wrap on word boundary
 set textwidth=0
 
-" ----------------------------------
-" searching
-" ----------------------------------
+" }}}
+
+" searching{{{
 
 set hlsearch " highlight search result
 set incsearch " show first match when start typing
 set ignorecase " ignore case sensitive when searching
 set smartcase " ignore lowercase for the whole pattern
 
-" ----------------------------------
-" cpu, memory
-" ----------------------------------
+" }}}
+
+" files, memory{{{
 
 set hidden " enable background buffers
 set viminfo='20,\"50
@@ -130,164 +129,146 @@ set lazyredraw " faster scrolling
 set synmaxcol=240 " maximum column for syntax highligh
 set updatetime=100 " milli-seconds to wait for trigger an event (keymap)
 
-" ----------------------------------
-" statusline
-" ----------------------------------
+" }}}
+
+" statusline{{{
+
+function! s:UpdateGitBranch() abort
+    let l:dir = !empty(&buftype) ? getcwd() : expand('%:p:h')
+    if empty(l:dir)
+        let l:dir = getcwd()
+    endif
+    let b:git_branch = trim(system('git -C ' . shellescape(l:dir) . ' branch --show-current 2>/dev/null'))
+endfunction
 
 augroup Statusline
     autocmd!
-    autocmd WinEnter,BufEnter * let b:git_branch = system("git branch --show-current 2> /dev/null | tr -d '\n'")
+    autocmd WinEnter,BufEnter * call s:UpdateGitBranch()
 augroup END
 
-" set noshowmode
+set noshowmode " mode is shown in statusline
 set statusline=
-set statusline+=%1*\ [%{toupper(mode())}]\  " The current mode
-set statusline+=%2*\ %<%f%m%r%h%w\          " File path, modified, readonly, helpfile, preview
-set statusline+=%=                          " Right Side
-set statusline+=%1*\ %{b:git_branch}        " Git branch
-set statusline+=%2*\ \ %l:%v\ %3p%%         " Line:Col number, percentage of document
-" set statusline+=%3*\ %{''.(&fenc!=''?&fenc:&enc).''}     " Encoding
-" set statusline+=%4*\ (%{&ff})                            " FileFormat (dos/unix..)
+set statusline+=%1*\ [%{toupper(mode())}]\              " The current mode
+set statusline+=%2*\ %<%f%m%r%h%w\                      " File path, modified, readonly, helpfile, preview
+set statusline+=%=                                      " Right Side
+set statusline+=%2*\ %{get(b:,'git_branch','')}         " Git branch
+set statusline+=%2*\ \ %l:%v\ %3p%%                     " Line:Col number, percentage of document
+" set statusline+=%2*\ %{''.(&fenc!=''?&fenc:&enc).''}  " Encoding
+" set statusline+=%2*\ %{&ff}                           " FileFormat (dos/unix..)
 
-" ----------------------------------
-" colorscheme
-" ----------------------------------
+" }}}
+
+" colorscheme{{{
 
 set termguicolors
 filetype plugin indent on
 syntax on
 colorscheme 2026-dark
 
-" ----------------------------------
-" autocommands
-" ----------------------------------
+" }}}
 
-" " highlight on yank (selected copy)
-" function s:matchdelete(match, win)
-"     silent! call matchdelete(a:match, a:win)
-" endfunction
-"
-" function! s:FlashYankedText()
-"     let match = matchadd('Visual',".\\%>'\\[\\_.*\\%<']..")
-"     let win = win_getid()
-"     call timer_start(500, {-> s:matchdelete(match, win)})
-" endfunction
-"
-" augroup YankHighlight
-"     autocmd!
-"     autocmd TextYankPost * if v:event.operator == 'y' | call s:FlashYankedText() | endif
-" augroup END
+" autocommands{{{
 
-" remove whitespace on save
-autocmd BufWritePre * :%s/\\s\\+$//e
-
-" don't auto commenting new lines
-autocmd BufEnter * set fo-=c fo-=r fo-=o
-
-" open terminal
-autocmd CmdlineEnter term :botright split term://$SHELL
-
-" enter insert mode when switching to terminal
-autocmd BufWinEnter if &buftype == 'terminal' | setlocal listchars= nonumber norelativenumber nocursorline | endif
-
-" close terminal buffer on process exit
-autocmd BufLeave * stopinsert
-
-" ----------------------------------
-" user commands
-" ----------------------------------
-
-command! -nargs=1 SetIndent execute printf("set tabstop=%s softtabstop=%s shiftwidth=%s", <args>, <args>, <args>)
-
-command! -nargs=+ QfReplace call QfReplace(<f-args>)
-function! QfReplace(...)
-    execute printf('cfdo %%s/%s/%s/%s | update', a:1, a:2, get(a:,3,'g'))
+" remove trailing whitespace on save without moving the cursor
+function! s:TrimTrailingWhitespace() abort
+    let l:view = winsaveview()
+    keeppatterns keepjumps silent! %s/\s\+$//e
+    call winrestview(l:view)
 endfunction
 
-" ----------------------------------
-" file type
-" ----------------------------------
+augroup UserAutocmds
+    autocmd!
+    autocmd BufWritePre * if &modifiable && !&binary | call s:TrimTrailingWhitespace() | endif
+    " don't auto commenting new lines
+    autocmd BufEnter * setlocal formatoptions-=c formatoptions-=r formatoptions-=o
+augroup END
+
+augroup TerminalWindow
+    autocmd!
+    " keep terminal windows clean
+    autocmd TerminalWinOpen,BufWinEnter * if &buftype == 'terminal' | setlocal listchars= nonumber norelativenumber nocursorline | endif
+    " restore window options when leaving a terminal buffer
+    autocmd BufWinLeave * if &buftype == 'terminal' | setlocal listchars< number relativenumber | endif
+    " leave insert mode when switching buffers
+    autocmd BufLeave * stopinsert
+augroup END
 
 " Set filetype to helm for any yaml file inside a 'templates' folder
-autocmd BufRead,BufNewFile */templates/*.yaml,*/templates/*.tpl set filetype=helm
+augroup CustomFiletypes
+    autocmd!
+    autocmd BufRead,BufNewFile */templates/*.yaml,*/templates/*.tpl setlocal filetype=helm
+augroup END
 
-"}}}
+" }}}
+
+" user commands{{{
+
+command! -nargs=1 SetIndent execute printf('setlocal tabstop=%s softtabstop=%s shiftwidth=%s', <args>, <args>, <args>)
+
+function! s:QfReplace(from, to, ...) abort
+    let l:flags = a:0 ? a:1 : 'g'
+    execute printf('cfdo %%s/%s/%s/%s | update', a:from, a:to, l:flags)
+endfunction
+
+command! -nargs=+ QfReplace call s:QfReplace(<f-args>)
+
+" }}}
+
+" }}}
 
 " keymaps{{{
 
+" search and escape
 nnoremap <silent> <A-q> q
 nnoremap <silent> q <nop>
+nnoremap <silent> <ESC> :nohl<CR>
 
+" function keys
 inoremap <silent> <F1> <nop>
 nnoremap <silent> <F1> :set wrap!<CR>
-
+nnoremap <silent> <F2> :%s/\<<C-r><C-w>\>//g<Left><Left>
 nnoremap <silent> <F3> :set invpaste paste?<CR>
-"set pastetoggle=<F3>
 
-"nnoremap <silent> <F3> :setlocal spell! spell?<CR>
-"nnoremap <silent> <C-l> [s1z=<C-o>
-"inoremap <silent> <C-l> <C-g>u<ESC>[s1z=`]a<C-g>u
-
+" editing
 nnoremap <silent> DD "_dd
-
 nnoremap <silent> H ^
 nnoremap <silent> L $
 nnoremap <silent> J <C-d>
 nnoremap <silent> K <C-u>
+nnoremap <silent> <C-c> ciw
+" duplicate a line and comment out the first line
+nnoremap <silent> yc yy<Plug>(comment-toggle-line)p
 
+" buffers and files
 nnoremap <silent> <A-v> :vsplit<CR>
-
 nnoremap <silent> <C-t> :term<CR>
-"tnoremap <silent> <Esc> <C-\><C-n>
+nnoremap <silent> [b :bprevious<CR>
+nnoremap <silent> ]b :bnext<CR>
+nnoremap <silent> \b :b#<CR>
+nnoremap <silent> <C-u> <nop>
+nnoremap <silent> <C-d> :bd!<CR>
+nnoremap <silent> <C-q> :qa!<CR>
 
+" tabs
 nnoremap <silent> [t :tabprevious<CR>
 nnoremap <silent> ]t :tabnext<CR>
 nnoremap <silent> \t :tablast<CR>
 
-nnoremap <silent> [b :bprevious<CR>
-nnoremap <silent> ]b :bnext<CR>
-nnoremap <silent> \b :b#<CR>
-
-nnoremap <silent> <C-u> <nop>
-nnoremap <silent> <C-d> :bd!<CR>
-"nnoremap <silent> <C-S-d> :<C-U>bprevious <bar> bdelete #<CR>
-nnoremap <silent> <C-q> :qa!<CR>
-
-nnoremap <silent> <ESC> :nohl<CR>
-
+" save
 nnoremap <silent> <C-s> :w<CR>
 inoremap <silent> <C-s> <cmd>w<CR>
-"inoremap <silent> <C-s> <C-c>:w<CR>
-"nnoremap <silent> <C-S-s> :wa<CR>
 
+" quickfix
 nnoremap <silent> co :copen<CR>
-nnoremap <silent> cq :cclose<CR>
-nnoremap <silent> cc :call setqflist([])<CR>
-nnoremap <silent> ]c :cnext<CR>
+nnoremap <silent> cc :cclose<CR>
 nnoremap <silent> [c :cprev<CR>
+nnoremap <silent> ]c :cnext<CR>
+nnoremap <silent> \c :call setqflist([])<CR>
 
-"vnoremap <silent> // y/\V<C-R>=escape(@",'/\')<CR><CR>
-"tnoremap <expr> <C-r> '<C-\><C-N>"'.nr2char(getchar()).'pi'
-"cnoremap <expr> <C-r><space> getcmdtype() =~ '[/?]' ? '.\{-}' : "<space>"
-
-"vnoremap <silent> J :move '>+1<CR>gv=gv
-"vnoremap <silent> K :move '<-2<CR>gv=gv
-
-" nnoremap <silent> <F2> :%s/<C-r>"//g<Left><Left>
-nnoremap <silent> <F2> :%s/\<<C-r><C-w>\>//g<Left><Left>
-
-" duplicate a line and comment out the first line
-nnoremap <silent> yc yy<cmd>normal gcc<CR>p
-
-nnoremap <silent> <C-c> ciw
-
-"nnoremap <silent> <C-j> :resize -2<CR>
-"nnoremap <silent> <C-k> :resize +2<CR>
-"nnoremap <silent> <C-h> :vertical resize -2<CR>
-"nnoremap <silent> <C-l> :vertical resize +2<CR>
-"}}}
+" }}}
 
 " plugins{{{
+
 packadd! editorconfig
 packadd! comment
 
@@ -296,70 +277,108 @@ Plug 'junegunn/fzf.vim'
 Plug 'neoclide/coc.nvim', {'branch': 'master', 'do': 'npm ci'}
 Plug 'dense-analysis/ale'
 call plug#end()
-"}}}
+
+" }}}
 
 " fzf{{{
+
 let g:fzf_vim = {}
 let g:fzf_vim.preview_window = ['right,80%', 'ctrl-p']
-"let g:fzf_vim.command_prefix = 'Fzf'
-"let g:fzf_layout = { 'window': { 'width': 1.0, 'height': 1.0, 'relative': v:true } }
 let g:fzf_layout = { 'down': '100%' }
 
 function! s:build_quickfix_list(lines)
-  call setqflist(map(copy(a:lines), '{ "filename": v:val }'))
-  copen
-  cc
+    call setqflist(map(copy(a:lines), '{ "filename": v:val, "lnum": 1 }'))
+    copen
+    cc
 endfunction
 
 let g:fzf_action = {
-  \ 'ctrl-q': function('s:build_quickfix_list'),
-  \ 'ctrl-t': 'tab split',
-  \ 'ctrl-x': 'split',
-  \ 'ctrl-v': 'vsplit' }
+    \ 'ctrl-q': function('s:build_quickfix_list'),
+    \ 'ctrl-t': 'tab split',
+    \ 'ctrl-x': 'split',
+    \ 'ctrl-v': 'vsplit' }
 
-" overwrite fzf's functions
-command! -bang -nargs=* Files call fzf#run(fzf#wrap(
-  \   'fd
-        \ --type f
-        \ --color=always
-        \ --hidden
-        \ --follow
-        \ --exclude .git
-        \ '.shellescape(<q-args>),
-  \   fzf#vim#with_preview({'options': '--preview "bat --color=always --style=numbers,changes {}"'}),
-  \   <bang>0))
+" overwrite fzf's commands
+function! s:FzfFilesSink(lines) abort
+    if empty(a:lines)
+        return
+    endif
+    let l:key = remove(a:lines, 0)
+    if l:key ==# 'ctrl-q' || (empty(l:key) && len(a:lines) > 1)
+        return s:build_quickfix_list(a:lines)
+    endif
+    let l:cmd = get({
+        \ '': 'edit',
+        \ 'ctrl-t': 'tab split',
+        \ 'ctrl-x': 'split',
+        \ 'ctrl-v': 'vsplit',
+        \ }, l:key, 'edit')
+    for l:item in a:lines
+        if l:cmd ==# 'edit' && fnamemodify(l:item, ':p') ==# expand('%:p')
+            continue
+        endif
+        execute l:cmd fnameescape(l:item)
+    endfor
+endfunction
 
-command! -bang -nargs=* Rg call fzf#vim#grep(
-  \   'rg
-        \ --color=always
-        \ --hidden
-        \ --follow
-        \ --no-heading
-        \ --with-filename
-        \ --line-number
-        \ --column
-        \ --smart-case
-        \ --glob "!.git/*"
-        \ '.shellescape(<q-args>),
-  \   fzf#vim#with_preview({'options': '--preview "bat --color=always --style=numbers,changes {}" --delimiter : --nth 4..'}),
-  \   <bang>0)
+function! s:FzfFiles(query, bang) abort
+    let l:cmd = join([
+        \ 'fd',
+        \ '--type f',
+        \ '--color=always',
+        \ '--hidden',
+        \ '--follow',
+        \ '--exclude .git',
+        \ shellescape(a:query)
+        \ ], ' ')
+    let l:opts = fzf#vim#with_preview({
+        \ 'options': '--multi --expect=ctrl-q,ctrl-t,ctrl-x,ctrl-v --preview "bat --color=always --style=numbers,changes {}"',
+        \ 'sink*': function('s:FzfFilesSink'),
+        \ })
+    call fzf#run(fzf#wrap(l:cmd, l:opts, a:bang))
+endfunction
+
+function! s:FzfRg(query, bang) abort
+    let l:cmd = join([
+        \ 'rg',
+        \ '--color=always',
+        \ '--hidden',
+        \ '--follow',
+        \ '--no-heading',
+        \ '--with-filename',
+        \ '--line-number',
+        \ '--column',
+        \ '--smart-case',
+        \ '--glob "!.git/*"',
+        \ shellescape(a:query)
+        \ ], ' ')
+    let l:opts = fzf#vim#with_preview({
+        \ 'options': '--preview "bat --color=always --style=numbers,changes {}" --delimiter : --nth 4..'
+        \ })
+    call fzf#vim#grep(l:cmd, l:opts, a:bang)
+endfunction
+
+command! -bang -nargs=* Files call s:FzfFiles(<q-args>, <bang>0)
+command! -bang -nargs=* Rg call s:FzfRg(<q-args>, <bang>0)
 
 nnoremap <silent> <leader>fs :GFiles?<CR>
 nnoremap <silent> <leader>fc :BCommits<CR>
 nnoremap <silent> <leader>ff :Files<CR>
 nnoremap <silent> <leader>fg :Rg<CR>
 nnoremap <silent> <leader>fb :Buffers<CR>
-"}}}
+
+" }}}
 
 " coc{{{
-function! CheckBackspace() abort
-  let col = col('.') - 1
-  return !col || getline('.')[col - 1]  =~# '\s'
+
+function! s:CocCheckBackspace() abort
+    let col = col('.') - 1
+    return !col || getline('.')[col - 1] =~# '\s'
 endfunction
 
 inoremap <silent><expr> <TAB>
       \ coc#pum#visible() ? coc#pum#next(1) :
-      \ CheckBackspace() ? "\<Tab>" :
+      \ <SID>CocCheckBackspace() ? "\<Tab>" :
       \ coc#refresh()
 inoremap <expr><S-TAB> coc#pum#visible() ? coc#pum#prev(1) : "\<C-h>"
 inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm()
@@ -367,8 +386,6 @@ inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm()
 " <c-space> to trigger completion
 inoremap <silent><expr> <c-@> coc#refresh()
 
-"nmap <silent> [d <Plug>(coc-diagnostic-prev)
-"nmap <silent> ]d <Plug>(coc-diagnostic-next)
 nmap <silent> [e <Plug>(coc-diagnostic-prev-error)
 nmap <silent> ]e <Plug>(coc-diagnostic-next-error)
 nmap <silent> gd <Plug>(coc-definition)
@@ -378,46 +395,46 @@ nmap <silent> gr <Plug>(coc-references)
 nmap <silent> gn <Plug>(coc-rename)
 xmap <silent> ga <Plug>(coc-codeaction-selected)
 nmap <silent> ga <Plug>(coc-codeaction-selected)
-" nmap <silent> <C-i> <Plug>(coc-format)
 
 let g:coc_global_extensions = [
-  \ 'coc-pairs',
-  \ 'coc-json',
-  \ 'coc-yaml',
-  \ ]
+    \ 'coc-pairs',
+    \ 'coc-json',
+    \ 'coc-yaml',
+    \ ]
 
-hi! CocErrorSign guifg=#d75f5f
-hi! CocErrorHighlight guifg=#d75f5f
-hi! CocWarningSign guifg=#ffaf5f
-hi! CocWarningHighlight guifg=#ffaf5f
-"}}}
+" }}}
 
 " ale{{{
+
 function! PrettierFmt(buffer) abort
-  return {
-    \ 'command': 'prettierd %s',
-    \ 'read_buffer': 1,
-    \ }
+    return {
+        \ 'command': 'prettierd %s',
+        \ 'read_buffer': 1,
+        \ }
 endfunction
 
-execute ale#fix#registry#Add('prettierfmt', 'PrettierFmt', ['javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'json', 'markdown'], 'format with prettierd')
+execute ale#fix#registry#Add(
+    \ 'prettierfmt',
+    \ 'PrettierFmt',
+    \ ['javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'json', 'markdown'],
+    \ 'format with prettierd')
 
 let g:ale_linters_explicit = 1
 let g:ale_fixers = {
-      \   'c': ['clang-format'],
-      \   'cpp': ['clang-format'],
-      \   'cuda': ['clang-format'],
-      \   'proto': ['clang-format'],
-      \   'rust': ['rustfmt'],
-      \   'go': ['gofmt'],
-      \   'python': ['ruff_format'],
-      \   'javascript': ['prettierfmt'],
-      \   'javascriptreact': ['prettierfmt'],
-      \   'typescript': ['prettierfmt'],
-      \   'typescriptreact': ['prettierfmt'],
-      \   'json': ['prettierfmt'],
-      \   'markdown': ['prettierfmt'],
-      \}
+    \ 'c': ['clang-format'],
+    \ 'cpp': ['clang-format'],
+    \ 'cuda': ['clang-format'],
+    \ 'proto': ['clang-format'],
+    \ 'rust': ['rustfmt'],
+    \ 'go': ['gofmt'],
+    \ 'python': ['ruff_format'],
+    \ 'javascript': ['prettierfmt'],
+    \ 'javascriptreact': ['prettierfmt'],
+    \ 'typescript': ['prettierfmt'],
+    \ 'typescriptreact': ['prettierfmt'],
+    \ 'json': ['prettierfmt'],
+    \ 'markdown': ['prettierfmt'],
+    \ }
 
 let g:ale_floating_window_border = repeat([''], 8)
 let g:ale_disable_lsp = 1
@@ -428,9 +445,6 @@ let g:ale_sign_error = ''
 let g:ale_sign_warning = ''
 let g:ale_sign_info = ''
 
-hi ALEErrorSign guibg=NONE guifg=red
-hi ALEWarningSign guibg=NONE guifg=orange
-hi ALEInfoSign guibg=NONE guifg=cyan
-
 nmap <silent> <C-i> :ALEFix<CR>
-"}}}
+
+" }}}
