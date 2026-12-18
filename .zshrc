@@ -196,6 +196,8 @@ update_pi() {
     _pi_bun update && _pi_bun update --extensions && _pi_bun update --models
 }
 
+alias PI="$HOME/.pi/agent/bin/pi"
+
 # clipboard: xc -f FILE | xc -o [FILE] | cmd | xc
 xc() {
     case $1 in
@@ -220,12 +222,25 @@ md2pdf() {
     local out=${src%.md}.pdf
     local tmp
     tmp=$(mktemp --suffix=.md) || return
-    npx prettier "$src" > "$tmp" &&
+    # end a list before a non-indented line, so it is not swallowed into the
+    # last item as a lazy continuation
+    awk '
+        /^[ \t]*(```|~~~)/ { fence = !fence; print; prev_list = 0; next }
+        fence { print; next }
+        /^[ \t]*$/ { print; prev_list = 0; next }
+        {
+            is_item = /^[ \t]*([-*+]|[0-9]+[.)])[ \t]/
+            if (prev_list && !is_item && !/^[ \t]/) print ""
+            print
+            prev_list = is_item || (prev_list && /^[ \t]/)
+        }
+    ' "$src" | npx prettier --stdin-filepath "$src" > "$tmp" &&
         pandoc "$tmp" -o "$out" \
+            -f markdown+hard_line_breaks+lists_without_preceding_blankline \
             --pdf-engine=lualatex \
             --template=eisvogel \
-            -V mainfont='NotoSans-Regular' \
-            -V monofont='NotoSansMono-Regular' \
+            -V mainfont='Noto Sans' \
+            -V monofont='Noto Sans Mono' \
             -V fontsize=8pt \
             -V header-includes='
 % Noto-only fallback chain for CJK + emoji. The system ships Noto Sans
@@ -238,8 +253,8 @@ md2pdf() {
   "Noto Emoji:mode=harf"
 })}
 \AtBeginDocument{%
-  \setmainfont[RawFeature={fallback=fb}]{NotoSans-Regular}%
-  \setmonofont[RawFeature={fallback=fb}]{NotoSansMono-Regular}%
+  \setmainfont[RawFeature={fallback=fb}]{Noto Sans}%
+  \setmonofont[RawFeature={fallback=fb}]{Noto Sans Mono}%
 }
 '
     local rc=$?

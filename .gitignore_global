@@ -2,7 +2,9 @@
 **/.claude/settings.local.json
 # Dev-flow plans and handoff notes live in each repository, never committed
 # (dev plugin plan and handoff artifacts).
+/docs/architecture/
 /docs/plans/
+/docs/qa-checklist/
 /docs/handoff/
 /docs/**/log
 /docs/**/log.lock
