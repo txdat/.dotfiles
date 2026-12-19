@@ -1,0 +1,54 @@
+{
+  "lastChangelogVersion": "1.10.0",
+  "theme": "2026-dark",
+  "enableInstallTelemetry": false,
+  "defaultProvider": "opencode-go",
+  "defaultModel": "deepseek-v4.1-flash",
+  "skills": [],
+  "prompts": [],
+  "packages": [
+    "npm:pi-mcp-adapter",
+    "../../work/dev-stack",
+    "../../work/pi-swarm"
+  ],
+  "defaultThinkingLevel": "high",
+  "compaction": {
+    "enabled": true,
+    "reserveTokens": 650000,
+    "keepRecentTokens": 60000,
+    "modelOverrides": {
+      "opencode-go/glm-5.3": {
+        "reserveTokens": 800000,
+        "keepRecentTokens": 60000
+      },
+      "opencode-go/glm-5.3-flash": {
+        "reserveTokens": 800000,
+        "keepRecentTokens": 60000
+      }
+    }
+  },
+  "notices": {
+    "compactionCosts": true
+  },
+  "quietStartup": true,
+  "collapseChangelog": true,
+  "extensions": [
+    "-builtin:mcp"
+  ],
+  "enableSkillCommands": true,
+  "hideThinkingBlock": false,
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
+    "{\"source\":\"../../work/pi-swarm\",\"scope\":\"user\"}": "0.4.1"
+  },
+  "enabledModels": [
+    "opencode-go/*",
+    "deepseek/*",
+    "deepseek-ai/*",
+    "zai-org/*"
+  ],
+  "radiusIntroShown": true,
+  "showHardwareCursor": true,
+  "outputPad": 0,
+  "tuiMode": "fullscreen"
+}
