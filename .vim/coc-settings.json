@@ -91,9 +91,9 @@
         }
       }
     },
-    "vtsls": {
-      "command": "vtsls",
-      "args": ["--stdio"],
+    "tsc": {
+      "command": "tsc",
+      "args": ["--lsp", "--stdio"],
       "filetypes": [
         "javascript",
         "javascriptreact",

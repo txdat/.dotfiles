@@ -196,8 +196,8 @@ vim.lsp.config("pyright", {
   capabilities = capabilities,
 })
 
-vim.lsp.config("vtsls", {
-  cmd = { 'vtsls', '--stdio' },
+vim.lsp.config("tsc", {
+  cmd = { 'tsc', '--lsp', '--stdio' },
   filetypes = {
     'javascript',
     'javascriptreact',
@@ -257,6 +257,6 @@ vim.lsp.enable({
   "rust_analyzer",
   "gopls",
   "pyright",
-  "vtsls",
+  "tsc",
   "eslint",
 })
