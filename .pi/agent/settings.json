@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "theme": "2026-dark",
   "enableInstallTelemetry": false,
   "defaultProvider": "opencode-go",
@@ -39,7 +39,7 @@
   "hideThinkingBlock": false,
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
-    "{\"source\":\"../../work/pi-swarm\",\"scope\":\"user\"}": "0.4.1"
+    "{\"source\":\"../../work/pi-swarm\",\"scope\":\"user\"}": "0.4.6"
   },
   "enabledModels": [
     "opencode-go/*",

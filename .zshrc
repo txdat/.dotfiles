@@ -271,3 +271,27 @@ update_zsh() {
     (( $+commands[kubectl] )) &&
         kubectl completion zsh > ~/.zsh/kubectl.completion.zsh 2>/dev/null
 }
+
+# bun completions
+[ -s "/home/txdat/.bun/_bun" ] && source "/home/txdat/.bun/_bun"
+
+export DEEPSEEK_MODEL=${DEEPSEEK_MODEL:-deepseek/deepseek-flash:high}
+export MUSE_MODEL=${MUSE_MODEL:-$DEEPSEEK_MODEL}
+export PI_PLANNER_MODEL=$DEEPSEEK_MODEL
+export PI_PLAN_REVIEWER_MODEL=$MUSE_MODEL
+() {
+    zmodload zsh/datetime
+    local dow=$(( ((EPOCHSECONDS/86400)+4) % 7 ))  # 0=Sun..6=Sat
+    local hr=$(( (EPOCHSECONDS/3600) % 24 ))       # UTC hour
+    if (( dow >= 1 && dow <= 5 )) && { (( hr >= 1 && hr < 4 )) || (( hr >= 6 && hr < 10 )) }; then
+        export PI_EXECUTOR_MODEL=$MUSE_MODEL
+        export PI_CODE_REVIEWER_MODEL=$DEEPSEEK_MODEL
+        export PI_INSPECTOR_MODEL=$MUSE_MODEL
+        export PI_DEFAULT_MODEL=$MUSE_MODEL
+    else
+        export PI_EXECUTOR_MODEL=$DEEPSEEK_MODEL
+        export PI_CODE_REVIEWER_MODEL=$MUSE_MODEL
+        export PI_INSPECTOR_MODEL=$DEEPSEEK_MODEL
+        export PI_DEFAULT_MODEL=$DEEPSEEK_MODEL
+    fi
+}
