@@ -39,7 +39,7 @@
   "hideThinkingBlock": false,
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",
-    "{\"source\":\"../../work/pi-swarm\",\"scope\":\"user\"}": "0.4.6"
+    "{\"source\":\"../../work/pi-swarm\",\"scope\":\"user\"}": "0.4.7"
   },
   "enabledModels": [
     "opencode-go/*",
