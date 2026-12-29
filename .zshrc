@@ -153,29 +153,28 @@ conda() {
     conda "$@"
 }
 
-claude() {
+_claude() {
     local -a env_vars=(
-        CLAUDE_CODE_ENABLE_TELEMETRY=0
         CLAUDE_CODE_AUTO_COMPACT_WINDOW=350000
         CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1
         CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
-        CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT=1
+        CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
         CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
-        ENABLE_LSP_TOOL=1
+        CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT=1
         ENABLE_CLAUDEAI_MCP_SERVERS=false
     )
     env "${env_vars[@]}" command claude --dangerously-skip-permissions "$@"
 }
 
-agy() {
+_agy() {
     command agy --dangerously-skip-permissions "$@"
 }
 
-codex() {
+_codex() {
     command codex --yolo "$@"
 }
 
-oc() {
+_opencode() {
     command opencode --auto "$@"
 }
 
@@ -188,15 +187,9 @@ _pi_bun() {
     PI_MANAGED_INSTALL_ROOT="$install_root" command bun "$pi_bin" "$@"
 }
 
-pi() {
+_pi() {
     _pi_bun --model "${PI_DEFAULT_MODEL:-deepseek/deepseek-flash}" "$@"
 }
-
-update_pi() {
-    _pi_bun update && _pi_bun update --extensions && _pi_bun update --models
-}
-
-alias PI="$HOME/.pi/agent/bin/pi"
 
 # clipboard: xc -f FILE | xc -o [FILE] | cmd | xc
 xc() {
@@ -275,23 +268,23 @@ update_zsh() {
 # bun completions
 [ -s "/home/txdat/.bun/_bun" ] && source "/home/txdat/.bun/_bun"
 
-export DEEPSEEK_MODEL=${DEEPSEEK_MODEL:-deepseek/deepseek-flash:high}
-export MUSE_MODEL=${MUSE_MODEL:-$DEEPSEEK_MODEL}
-export PI_PLANNER_MODEL=$DEEPSEEK_MODEL
-export PI_PLAN_REVIEWER_MODEL=$MUSE_MODEL
+export DS_MODEL=${DS_MODEL:-deepseek/deepseek-flash:high}
+export ALT_DS_MODEL=${ALT_DS_MODEL:-$DS_MODEL}
+export PI_PLANNER_MODEL=${PI_PLANNER_MODEL:-$DS_MODEL}
+export PI_PLAN_REVIEWER_MODEL=${PI_PLAN_REVIEWER_MODEL:-$ALT_DS_MODEL}
 () {
     zmodload zsh/datetime
     local dow=$(( ((EPOCHSECONDS/86400)+4) % 7 ))  # 0=Sun..6=Sat
     local hr=$(( (EPOCHSECONDS/3600) % 24 ))       # UTC hour
     if (( dow >= 1 && dow <= 5 )) && { (( hr >= 1 && hr < 4 )) || (( hr >= 6 && hr < 10 )) }; then
-        export PI_EXECUTOR_MODEL=$MUSE_MODEL
-        export PI_CODE_REVIEWER_MODEL=$DEEPSEEK_MODEL
-        export PI_INSPECTOR_MODEL=$MUSE_MODEL
-        export PI_DEFAULT_MODEL=$MUSE_MODEL
+        export PI_EXECUTOR_MODEL=${PI_EXECUTOR_MODEL:-$ALT_DS_MODEL}
+        export PI_CODE_REVIEWER_MODEL=${PI_CODE_REVIEWER_MODEL:-$DS_MODEL}
+        export PI_INSPECTOR_MODEL=${PI_INSPECTOR_MODEL:-$ALT_DS_MODEL}
+        export PI_DEFAULT_MODEL=${PI_DEFAULT_MODEL:-$ALT_DS_MODEL}
     else
-        export PI_EXECUTOR_MODEL=$DEEPSEEK_MODEL
-        export PI_CODE_REVIEWER_MODEL=$MUSE_MODEL
-        export PI_INSPECTOR_MODEL=$DEEPSEEK_MODEL
-        export PI_DEFAULT_MODEL=$DEEPSEEK_MODEL
+        export PI_EXECUTOR_MODEL=${PI_EXECUTOR_MODEL:-$DS_MODEL}
+        export PI_CODE_REVIEWER_MODEL=${PI_CODE_REVIEWER_MODEL:-$ALT_DS_MODEL}
+        export PI_INSPECTOR_MODEL=${PI_INSPECTOR_MODEL:-$DS_MODEL}
+        export PI_DEFAULT_MODEL=${PI_DEFAULT_MODEL:-$DS_MODEL}
     fi
 }

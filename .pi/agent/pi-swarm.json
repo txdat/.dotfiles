@@ -1,4 +1,31 @@
 {
   "workerExtensions": "load",
-  "workerThinkingLevel": "high"
+  "workerThinkingLevel": "high",
+  "acpAgents": {
+    "claude": {
+      "command": [
+        "env",
+        "CLAUDE_CODE_AUTO_COMPACT_WINDOW=350000",
+        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
+        "CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT=1",
+        "node",
+        "/home/txdat/work/dev-stack/plugins/claude-acp/dist/claude-acp.js",
+        "--plugin-dir",
+        "/home/txdat/work/dev-stack/dist/dev"
+      ],
+      "thinkingConfigId": "effort",
+      "steer": "inject"
+    },
+    "agy": {
+      "command": [
+        "agy",
+        "acp",
+        "--include-default-customizations=false",
+        "--dangerously-skip-permissions"
+      ],
+      "systemPromptMode": "antigravity-meta",
+      "thinkingConfigId": "thought_level",
+      "steer": "inject"
+    }
+  }
 }
