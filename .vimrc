@@ -406,6 +406,8 @@ let g:coc_global_extensions = [
 
 " ale{{{
 
+let g:ale_sql_sqlfluff_options = '--dialect postgres'
+
 function! PrettierFmt(buffer) abort
     return {
         \ 'command': 'prettierd %s',
@@ -419,7 +421,33 @@ execute ale#fix#registry#Add(
     \ ['javascript', 'javascriptreact', 'typescript', 'typescriptreact', 'json', 'markdown'],
     \ 'format with prettierd')
 
+" ALE's own sqlfluff fixer ignores g:ale_sql_sqlfluff_options: it hardcodes
+" --dialect ansi unless a .sqlfluff config is found nearby, so Postgres
+" syntax fails to parse and ALEFix silently leaves the buffer unchanged.
+" Mirror it, but honour g:ale_sql_sqlfluff_options (--dialect postgres).
+function! SqlfluffFmt(buffer) abort
+    let l:cmd = ale#Escape(ale#Var(a:buffer, 'sql_sqlfluff_executable')) . ' fix --force'
+    let l:config_file = ale#path#FindNearestFile(a:buffer, '.sqlfluff')
+    if !empty(l:config_file)
+        let l:cmd .= ' --config ' . ale#Escape(l:config_file)
+    else
+        let l:options = ale#Var(a:buffer, 'sql_sqlfluff_options')
+        let l:cmd .= !empty(l:options) ? ' ' . l:options : ' --dialect ansi'
+    endif
+    return {
+        \ 'command': l:cmd . ' %t > /dev/null',
+        \ 'read_temporary_file': 1,
+        \ }
+endfunction
+
+execute ale#fix#registry#Add(
+    \ 'sqlflufffmt',
+    \ 'SqlfluffFmt',
+    \ ['sql'],
+    \ 'fix SQL with sqlfluff, honouring g:ale_sql_sqlfluff_options')
+
 let g:ale_linters_explicit = 1
+
 let g:ale_fixers = {
     \ 'c': ['clang-format'],
     \ 'cpp': ['clang-format'],
@@ -434,6 +462,7 @@ let g:ale_fixers = {
     \ 'typescriptreact': ['prettierfmt'],
     \ 'json': ['prettierfmt'],
     \ 'markdown': ['prettierfmt'],
+    \ 'sql': ['sqlflufffmt'],
     \ }
 
 let g:ale_floating_window_border = repeat([''], 8)
