@@ -179,16 +179,12 @@ _opencode() {
 }
 
 # Pi runs on Bun via the current managed release's JS entrypoint.
-_pi_bun() {
+_pi() {
     local install_root="$HOME/.pi/agent/install"
     local version
     version=$(<"$install_root/current-version") || return
     local pi_bin="$install_root/releases/$version/node_modules/.bin/pi"
-    PI_MANAGED_INSTALL_ROOT="$install_root" command bun "$pi_bin" "$@"
-}
-
-_pi() {
-    _pi_bun --model "${PI_DEFAULT_MODEL:-deepseek/deepseek-flash}" "$@"
+    PI_MANAGED_INSTALL_ROOT="$install_root" command bun "$pi_bin" --model "${PI_DEFAULT_MODEL:-deepseek/deepseek-flash}" "$@"
 }
 
 # clipboard: xc -f FILE | xc -o [FILE] | cmd | xc

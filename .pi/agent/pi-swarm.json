@@ -1,6 +1,5 @@
 {
-  "workerExtensions": "load",
-  "workerThinkingLevel": "high",
+  "workerExtensions": ["/home/txdat/work/dev-stack/dist/dev/pi/dev.js"],
   "acpAgents": {
     "claude": {
       "command": [
@@ -9,7 +8,7 @@
         "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1",
         "CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT=1",
         "node",
-        "/home/txdat/work/dev-stack/plugins/claude-acp/dist/claude-acp.js",
+        "/home/txdat/work/claude-acp/dist/claude-acp.js",
         "--plugin-dir",
         "/home/txdat/work/dev-stack/dist/dev"
       ],
